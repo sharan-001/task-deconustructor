@@ -1,16 +1,24 @@
-# React + Vite
+# Task Deconstructor
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web application designed to break down complex tasks and workflows into manageable, actionable components.
 
-Currently, two official plugins are available:
+## 🚀 Features
+* **Intuitive Workflow Management:** Input complex goals and break them down into structured, achievable steps.
+* **Modern Frontend Architecture:** Built using React and Vite for fast development HMR (Hot Module Replacement) and optimized production builds.
+* **Clean Codebase:** Integrated with ESLint rules to enforce code quality and standard practices.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🛠️ Tech Stack
+* **Frontend:** React.js
+* **Build Tool:** Vite
+* **Environment:** Node.js
 
-## React Compiler
+## 📦 Installation & Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+To get a local copy up and running, follow these simple steps:
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. **Clone the repository:**
+```bash
+git clone [https://github.com/sharan-001/task-deconustructor.git](https://github.com/sharan-001/task-deconustructor.git)
+cd task-deconustructor
+npm install
+npm run dev
