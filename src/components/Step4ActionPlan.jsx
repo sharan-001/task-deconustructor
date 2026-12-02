@@ -11,6 +11,7 @@ import {
   ChevronRight,
   ListTodo
 } from 'lucide-react'
+import FocusTimer from './FocusTimer'
 
 function Step4ActionPlan({ 
   objective, 
@@ -102,17 +103,6 @@ function Step4ActionPlan({
     return () => clearInterval(interval)
   }, [isTimerActive, timeLeft])
 
-  const formatTime = (seconds) => {
-    const h = Math.floor(seconds / 3600)
-    const m = Math.floor((seconds % 3600) / 60)
-    const s = seconds % 60
-    const pad = (val) => String(val).padStart(2, '0')
-    if (h > 0) {
-      return `${pad(h)}:${pad(m)}:${pad(s)}`
-    }
-    return `${pad(m)}:${pad(s)}`
-  }
-
   // Calculate total items (tasks + subtasks)
   const totalCount = tasks.length + tasks.reduce((acc, t) => acc + (t.subtasks ? t.subtasks.length : 0), 0)
   
@@ -197,11 +187,11 @@ function Step4ActionPlan({
     <div className="pt-8 pb-16 px-4 md:px-12 max-w-[1200px] mx-auto animate-fade-in text-left">
       
       {/* Visual Breadcrumb Progress Bar */}
-      <div className="flex items-center gap-2 mb-8 overflow-x-auto pb-2 scrollbar-none text-xs text-[#585d5f]">
+      <div className="flex items-center gap-2 mb-8 overflow-x-auto pb-2 scrollbar-none text-xs text-[var(--muted)]">
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="flex items-center gap-1 opacity-50 shrink-0 hover:opacity-100 hover:text-[#326085] cursor-pointer transition-all focus:outline-none"
+          className="flex items-center gap-1 opacity-50 shrink-0 hover:opacity-100 hover:text-[var(--accent)] cursor-pointer transition-all focus:outline-none"
         >
           <span>1. Input</span>
           <ChevronRight className="w-3.5 h-3.5" />
@@ -209,7 +199,7 @@ function Step4ActionPlan({
         <button
           type="button"
           onClick={() => navigate('/subdivision')}
-          className="flex items-center gap-1 opacity-50 shrink-0 hover:opacity-100 hover:text-[#326085] cursor-pointer transition-all focus:outline-none"
+          className="flex items-center gap-1 opacity-50 shrink-0 hover:opacity-100 hover:text-[var(--accent)] cursor-pointer transition-all focus:outline-none"
         >
           <span>2. Analyze</span>
           <ChevronRight className="w-3.5 h-3.5" />
@@ -217,7 +207,7 @@ function Step4ActionPlan({
         <button
           type="button"
           onClick={() => navigate('/breakdown')}
-          className="flex items-center gap-1 opacity-50 shrink-0 hover:opacity-100 hover:text-[#326085] cursor-pointer transition-all focus:outline-none"
+          className="flex items-center gap-1 opacity-50 shrink-0 hover:opacity-100 hover:text-[var(--accent)] cursor-pointer transition-all focus:outline-none"
         >
           <span>3. Structure</span>
           <ChevronRight className="w-3.5 h-3.5" />
@@ -225,96 +215,28 @@ function Step4ActionPlan({
         <button
           type="button"
           onClick={() => navigate('/action-plan')}
-          className="flex items-center gap-1 text-[#326085] font-bold shrink-0 hover:opacity-80 cursor-pointer transition-all focus:outline-none"
+          className="flex items-center gap-1 text-[var(--accent)] font-bold shrink-0 hover:opacity-80 cursor-pointer transition-all focus:outline-none"
         >
           <span className="underline decoration-2 underline-offset-4">4. Your Action Plan</span>
         </button>
       </div>
 
-      {/* Focus Timer Panel */}
       {showTimerPanel && (
-        <div className="bg-[#f0f4f8] border border-[#326085]/20 rounded-2xl p-6 shadow-md mb-8 flex flex-col sm:flex-row items-center justify-between gap-6 animate-fade-in text-left">
-          <div className="flex items-center gap-6 w-full sm:w-auto">
-            {/* Circle Progress Timer */}
-            <div className="relative w-28 h-28 flex items-center justify-center shrink-0">
-              <svg className="w-full h-full transform -rotate-90">
-                <circle
-                  cx="56"
-                  cy="56"
-                  r="48"
-                  className="stroke-[#cdd8e4]"
-                  strokeWidth="6"
-                  fill="transparent"
-                />
-                <circle
-                  cx="56"
-                  cy="56"
-                  r="48"
-                  className="stroke-[#326085] transition-all duration-1000 ease-linear"
-                  strokeWidth="6"
-                  fill="transparent"
-                  strokeDasharray={2 * Math.PI * 48}
-                  strokeDashoffset={initialTime > 0 ? (2 * Math.PI * 48) - (timeLeft / initialTime) * (2 * Math.PI * 48) : 0}
-                  strokeLinecap="round"
-                />
-              </svg>
-              <div className="absolute text-center">
-                <span className="font-sans text-xl font-bold text-[#191c1f] tracking-tight">{formatTime(timeLeft)}</span>
-              </div>
-            </div>
-
-            <div>
-              <span className="font-sans text-xs font-bold text-[#326085] uppercase tracking-widest block mb-1">Focusing On</span>
-              <h3 className="font-sans text-lg font-bold text-[#191c1f] leading-tight max-w-[300px] md:max-w-[450px] truncate">{focusSubject}</h3>
-              <p className="text-xs text-[#585d5f] mt-1">
-                {isTimerActive ? '🕒 Timer active. Deep work in progress...' : '⏸️ Timer paused.'}
-              </p>
-            </div>
-          </div>
-
-          {/* Controls */}
-          <div className="flex items-center gap-3 shrink-0 w-full sm:w-auto justify-end sm:justify-start">
-            <button
-              type="button"
-              onClick={() => setIsTimerActive(!isTimerActive)}
-              className="bg-[#326085] text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#4c799f] transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 shadow-sm shadow-[#326085]/10"
-            >
-              {isTimerActive ? (
-                <>
-                  <span className="w-2.5 h-2.5 bg-white rounded-sm inline-block"></span>
-                  <span>Pause</span>
-                </>
-              ) : (
-                <>
-                  <Play className="w-3.5 h-3.5 fill-white" />
-                  <span>Resume</span>
-                </>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setTimeLeft(initialTime)
-                setIsTimerActive(false)
-              }}
-              className="border border-[#c2c7cf] hover:bg-[#eceef1] text-[#42474e] px-4 py-2.5 rounded-xl text-sm font-semibold transition-all active:scale-95 cursor-pointer"
-            >
-              Reset
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setIsTimerActive(false)
-                setShowTimerPanel(false)
-              }}
-              className="border border-red-200 hover:bg-red-50 text-red-600 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all active:scale-95 cursor-pointer"
-            >
-              Stop
-            </button>
-          </div>
-        </div>
+        <FocusTimer
+          subject={focusSubject}
+          timeLeft={timeLeft}
+          initialTime={initialTime}
+          isActive={isTimerActive}
+          onToggle={() => setIsTimerActive(!isTimerActive)}
+          onReset={() => {
+            setTimeLeft(initialTime)
+            setIsTimerActive(false)
+          }}
+          onStop={() => {
+            setIsTimerActive(false)
+            setShowTimerPanel(false)
+          }}
+        />
       )}
 
       {/* Header Title Section */}
@@ -324,17 +246,17 @@ function Step4ActionPlan({
             <Check className="w-4 h-4" />
             <span className="font-sans text-xs font-bold uppercase tracking-wider">Action Plan Ready</span>
           </div>
-          <h1 className="font-sans text-3xl font-bold text-[#191c1f] leading-tight mb-2">
+          <h1 className="workspace-display text-3xl sm:text-4xl leading-tight mb-2 break-words">
             {activeObjective}
           </h1>
-          <p className="text-sm md:text-base text-[#42474e] leading-relaxed">
+          <p className="text-sm md:text-base text-[var(--muted)] leading-relaxed">
             Your project has been decomposed into {totalCount} actionable steps. Total estimated focus time: {formattedDuration}.
           </p>
         </div>
         <div className="flex gap-3 w-full md:w-auto">
           <button 
             type="button"
-            className="flex-1 md:flex-none flex items-center justify-center gap-2 border border-[#c2c7cf] px-5 py-3 rounded-xl text-sm font-semibold text-[#42474e] hover:bg-[#eceef1] transition-colors cursor-pointer"
+            className="flex-1 md:flex-none flex items-center justify-center gap-2 border border-[var(--line)] px-5 py-3 rounded-xl text-sm font-semibold text-[var(--muted)] hover:bg-[var(--tint)] transition-colors cursor-pointer"
           >
             <Share2 className="w-4 h-4" />
             <span>Export</span>
@@ -350,7 +272,7 @@ function Step4ActionPlan({
               setShowTimerPanel(true)
               setIsTimerActive(true)
             }}
-            className="flex-1 md:flex-none flex items-center justify-center gap-2 bg-[#326085] text-white px-6 py-3 rounded-xl text-sm font-semibold hover:opacity-90 active:scale-98 shadow-sm transition-all cursor-pointer"
+            className="flex-1 md:flex-none flex items-center justify-center gap-2 bg-[var(--accent)] text-white px-6 py-3 rounded-xl text-sm font-semibold hover:opacity-90 active:scale-98 shadow-sm transition-all cursor-pointer"
           >
             <Play className="w-4 h-4" />
             <span>Start Work</span>
@@ -365,12 +287,12 @@ function Step4ActionPlan({
         <div className="lg:col-span-8 flex flex-col gap-6">
           
           {/* Overall Progress Card */}
-          <div className="bg-white border border-[#dfe3e6] rounded-xl p-5 shadow-sm">
+          <div className="bg-white border border-[var(--line)] rounded-xl p-5 shadow-sm">
             <div className="flex justify-between items-center mb-3">
-              <span className="text-sm font-semibold text-[#191c1f]">Overall Completion</span>
+              <span className="text-sm font-semibold text-[var(--ink)]">Overall Completion</span>
               <span className="text-sm font-bold text-[#4a654e]">{completedCount} / {totalCount} Tasks</span>
             </div>
-            <div className="w-full h-2 bg-[#eceef1] rounded-full overflow-hidden">
+            <div className="w-full h-2 bg-[var(--tint)] rounded-full overflow-hidden">
               <div 
                 className="h-full bg-[#4a654e] transition-all duration-700 ease-out shadow-[0_0_12px_rgba(74,101,78,0.2)]" 
                 style={{ width: `${progressPercent}%` }}
@@ -381,7 +303,7 @@ function Step4ActionPlan({
           {/* Hierarchical Task Tree */}
           <div className="space-y-6">
             {tasks.length === 0 ? (
-              <div className="p-8 text-center text-[#585d5f] bg-white border border-[#dfe3e6] rounded-xl">
+              <div className="p-8 text-center text-[var(--muted)] bg-white border border-[var(--line)] rounded-xl">
                 No tasks available. Please go back and scaffold your workspace.
               </div>
             ) : (
@@ -389,8 +311,8 @@ function Step4ActionPlan({
                 
                 {/* Tasks Heading */}
                 <div className="flex items-center gap-2 px-1">
-                  <ListTodo className="w-5 h-5 text-[#326085]" />
-                  <h3 className="font-sans text-base font-bold text-[#191c1f]">Tasks</h3>
+                  <ListTodo className="w-5 h-5 text-[var(--accent)]" />
+                  <h3 className="font-sans text-base font-bold text-[var(--ink)]">Tasks</h3>
                 </div>
 
                 {/* Tasks List */}
@@ -401,30 +323,30 @@ function Step4ActionPlan({
                     return (
                       <div
                         key={task.id}
-                        className="w-full bg-white border border-[#dfe3e6] hover:border-[#326085]/40 rounded-xl p-5 flex flex-col gap-3 transition-all duration-200 transform hover:translate-y-[-2px] hover:shadow-sm text-left group"
+                        className="w-full bg-white border border-[var(--line)] hover:border-[var(--accent)]/40 rounded-xl p-5 flex flex-col gap-3 transition-all duration-200 transform hover:translate-y-[-2px] hover:shadow-sm text-left group"
                       >
-                        <div className="flex items-center justify-between gap-4">
-                          <div className="flex items-center gap-4 mr-4 flex-grow">
+                        <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 sm:gap-4">
+                          <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1 basis-36">
                             <button
                               type="button"
                               onClick={() => toggleTaskCompletion(task.id)}
                               className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
                                 isTaskCompleted 
                                   ? 'bg-[#4a654e] border-[#4a654e]' 
-                                  : 'border-[#c2c7cf] hover:border-[#326085]'
+                                  : 'border-[var(--line)] hover:border-[var(--accent)]'
                               }`}
                             >
                               {isTaskCompleted && <Check className="w-4 h-4 text-white" />}
                             </button>
                             
-                            <div>
+                            <div className="min-w-0 break-words">
                               <span className={`font-sans text-base font-semibold block p-0.5 ${
-                                isTaskCompleted ? 'line-through text-[#42474e]/60 font-normal' : 'text-[#191c1f]'
+                                isTaskCompleted ? 'line-through text-[var(--muted)]/60 font-normal' : 'text-[var(--ink)]'
                               }`}>
                                 {task.title}
                               </span>
                               {task.description && (
-                                <p className={`text-xs text-[#42474e] mt-0.5 ${
+                                <p className={`text-xs text-[var(--muted)] mt-0.5 ${
                                   isTaskCompleted ? 'opacity-55' : ''
                                 }`}>
                                   {task.description}
@@ -435,13 +357,13 @@ function Step4ActionPlan({
                           
                           {/* Editable Duration Badge & Focus Action */}
                           <div className="flex items-center gap-2 shrink-0">
-                            <div className="flex items-center gap-1.5 bg-[#326085]/5 border border-[#326085]/10 rounded-full px-2.5 py-1">
-                              <Clock className="w-3 h-3 text-[#326085]" />
+                            <div className="flex items-center gap-1.5 bg-[var(--accent)]/5 border border-[var(--accent)]/10 rounded-full px-2.5 py-1">
+                              <Clock className="w-3 h-3 text-[var(--accent)]" />
                               <input 
                                 type="text"
                                 value={task.duration}
                                 onChange={(e) => updateTaskDuration(task.id, e.target.value)}
-                                className="w-10 bg-transparent border-none p-0 text-xs font-bold text-[#326085] focus:outline-none focus:ring-0 text-center"
+                                className="w-10 bg-transparent border-none p-0 text-xs font-bold text-[var(--accent)] focus:outline-none focus:ring-0 text-center"
                               />
                             </div>
                             {!isTaskCompleted && (
@@ -455,7 +377,7 @@ function Step4ActionPlan({
                                   setShowTimerPanel(true)
                                   setIsTimerActive(true)
                                 }}
-                                className="bg-[#326085]/10 hover:bg-[#326085] hover:text-white text-[#326085] p-1.5 rounded-lg transition-all cursor-pointer active:scale-95 flex items-center justify-center"
+                                className="bg-[var(--accent)]/10 hover:bg-[var(--accent)] hover:text-white text-[var(--accent)] p-1.5 rounded-lg transition-all cursor-pointer active:scale-95 flex items-center justify-center"
                                 title={`Focus on: ${task.title}`}
                               >
                                 <Play className="w-3.5 h-3.5" />
@@ -466,7 +388,7 @@ function Step4ActionPlan({
 
                         {/* Subtasks rendering in Step 4 */}
                         {task.subtasks && task.subtasks.length > 0 && (
-                          <div className="pl-10 space-y-2.5 mt-1 border-t border-[#dfe3e6]/50 pt-3">
+                          <div className="pl-10 space-y-2.5 mt-1 border-t border-[var(--line)]/50 pt-3">
                             {task.subtasks.map((sub, sidx) => {
                               const subtaskId = `${task.id}-sub-${sidx}`
                               const isSubCompleted = completedTasks.includes(subtaskId)
@@ -482,13 +404,13 @@ function Step4ActionPlan({
                                       className={`w-4 h-4 rounded border flex items-center justify-center cursor-pointer transition-colors ${
                                         isSubCompleted
                                           ? 'bg-[#4a654e] border-[#4a654e]'
-                                          : 'border-[#c2c7cf] hover:border-[#326085]'
+                                          : 'border-[var(--line)] hover:border-[var(--accent)]'
                                       }`}
                                     >
                                       {isSubCompleted && <Check className="w-3 h-3 text-white" />}
                                     </button>
-                                    <span className={`text-xs text-[#191c1f] font-medium block p-0.5 ${
-                                      isSubCompleted ? 'line-through text-[#42474e]/60 font-normal' : ''
+                                    <span className={`text-xs text-[var(--ink)] font-medium block p-0.5 ${
+                                      isSubCompleted ? 'line-through text-[var(--muted)]/60 font-normal' : ''
                                     }`}>
                                       {sub}
                                     </span>
@@ -511,7 +433,7 @@ function Step4ActionPlan({
             <button 
               type="button"
               onClick={() => navigate('/breakdown')}
-              className="flex items-center gap-1 font-semibold text-[#585d5f] hover:text-[#326085] transition-colors py-2.5 px-5 rounded-full hover:bg-[#f2f4f7] cursor-pointer"
+              className="flex items-center gap-1 font-semibold text-[var(--muted)] hover:text-[var(--accent)] transition-colors py-2.5 px-5 rounded-full hover:bg-[var(--canvas)] cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Structure
@@ -524,32 +446,32 @@ function Step4ActionPlan({
         <div className="lg:col-span-4 flex flex-col gap-6">
           
           {/* Flow Insight Card */}
-          <div className="bg-[#cde5ff] text-[#001d32] rounded-xl p-5 flex flex-col gap-3 shadow-sm border border-[#326085]/10">
+          <div className="bg-[var(--tint)] text-[var(--ink)] rounded-xl p-5 flex flex-col gap-3 shadow-sm border border-[var(--accent)]/10">
             <div className="flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider">
               <Lightbulb className="w-4 h-4" />
               <span>Flow Insight</span>
             </div>
             <p className="text-xs md:text-sm leading-relaxed">
-              Morning focus sessions (8:00 AM - 10:00 AM) are 40% more effective for the &quot;Visual Design System&quot; phase. Plan your start time accordingly.
+              Pick one task to work on first. You can start its timer without committing to the whole plan at once.
             </p>
           </div>
 
           {/* Metrics Bento Box */}
           <div className="grid grid-cols-2 gap-4">
-            <div className="bg-white border border-[#dfe3e6] rounded-xl p-5 shadow-sm flex flex-col justify-center items-center text-center">
-              <Clock className="w-5 h-5 text-[#326085] mb-2" />
-              <p className="font-sans text-xl font-bold text-[#191c1f]">{formattedRemainingDuration}</p>
-              <p className="text-[10px] uppercase font-bold text-[#585d5f] tracking-wider mt-0.5">Remaining</p>
+            <div className="bg-white border border-[var(--line)] rounded-xl p-5 shadow-sm flex flex-col justify-center items-center text-center">
+              <Clock className="w-5 h-5 text-[var(--accent)] mb-2" />
+              <p className="font-sans text-xl font-bold text-[var(--ink)]">{formattedRemainingDuration}</p>
+              <p className="text-[10px] uppercase font-bold text-[var(--muted)] tracking-wider mt-0.5">Remaining</p>
             </div>
-            <div className="bg-white border border-[#dfe3e6] rounded-xl p-5 shadow-sm flex flex-col justify-center items-center text-center">
+            <div className="bg-white border border-[var(--line)] rounded-xl p-5 shadow-sm flex flex-col justify-center items-center text-center">
               <TrendingUp className="w-5 h-5 text-[#4a654e] mb-2" />
-              <p className="font-sans text-lg font-bold text-[#191c1f]">Deep</p>
-              <p className="text-[10px] uppercase font-bold text-[#585d5f] tracking-wider mt-0.5">Work Mode</p>
+              <p className="font-sans text-lg font-bold text-[var(--ink)]">Deep</p>
+              <p className="text-[10px] uppercase font-bold text-[var(--muted)] tracking-wider mt-0.5">Work Mode</p>
             </div>
           </div>
 
           {/* Preview Image Card */}
-          <div className="rounded-xl overflow-hidden aspect-video border border-[#dfe3e6] shadow-sm">
+          <div className="rounded-xl overflow-hidden aspect-video border border-[var(--line)] shadow-sm">
             <img 
               alt="Workstation Inspiration" 
               className="w-full h-full object-cover" 
